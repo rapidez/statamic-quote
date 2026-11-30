@@ -11,6 +11,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Mail;
 use Rapidez\Core\Facades\Rapidez;
 use Rapidez\StatamicQuote\Mail\Quote;
+use Statamic\Facades\Site;
 use TorMorten\Eventy\Facades\Eventy;
 
 class SendQuoteJob implements ShouldQueue
