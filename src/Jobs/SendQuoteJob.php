@@ -11,6 +11,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Facades\Mail;
 use Rapidez\Core\Facades\Rapidez;
 use Rapidez\StatamicQuote\Mail\Quote;
+use Statamic\Facades\Site;
 use TorMorten\Eventy\Facades\Eventy;
 
 class SendQuoteJob implements ShouldQueue
@@ -26,6 +27,13 @@ class SendQuoteJob implements ShouldQueue
         }
 
         Rapidez::setStore($this->quoteData['store']);
+
+        $site = Site::all()
+            ->filter(fn($_site) => ($_site?->attributes()['magento_store_id'] ?? null) == config('rapidez.store'))
+            ->first();
+
+        Site::setCurrent($site->handle());
+
 
         $pdf = Pdf::loadView('rapidez-quote::exports.quote', $this->quoteData)
             ->setOption('fontDir', resource_path('/css/fonts'));
